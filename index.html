@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Diana ❤️</title>
+    <meta name="referrer" content="no-referrer">
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --dark-red: #800f2f;
+            --light-pink: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #ffb3c1, #ff758f);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .petal {
+            position: fixed;
+            top: -10%;
+            user-select: none;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #book-container {
+            width: 90vw;
+            max-width: 380px;
+            height: 75vh;
+            position: relative;
+            perspective: 1500px;
+            z-index: 10;
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-origin: left;
+            backface-visibility: hidden;
+            border: 3px solid var(--pink);
+        }
+
+        .page img, .flower-svg {
+            width: 100%;
+            height: 65%;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background-color: #ffe5ec;
+        }
+
+        .text-container {
+            height: 35%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5px;
+        }
+
+        .page p {
+            font-size: 1.05rem;
+            color: var(--dark-red);
+            line-height: 1.4;
+            margin: 0;
+            font-style: italic;
+        }
+
+        .final-text {
+            background-color: var(--light-pink) !important;
+            justify-content: center !important;
+        }
+
+        .final-text p {
+            font-size: 1.2rem !important;
+            font-weight: bold;
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        .instruction {
+            position: fixed;
+            bottom: 25px;
+            color: white;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            z-index: 20;
+        }
+
+        h2 { color: var(--pink); margin: 0 0 10px 0; }
+    </style>
+</head>
+<body onclick="startExperience()">
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/07/The-Kiss.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="book-container">
+        
+        <div class="page final-text" style="z-index: 1;">
+            <h2>Para mi Diana</h2>
+            <p>"Desde que estás en mi vida, todo tiene más sentido. Gracias por enseñarme lo que es el amor de verdad."</p>
+            <br>
+            <p>"No solo quiero celebrar este 14 de febrero contigo, sino cada día de mi vida. Eres y serás siempre tú."</p>
+            <br>
+            <p style="font-size: 1.5rem !important;">❤️</p>
+        </div>
+
+        <div class="page" style="z-index: 2;">
+            <img src="https://i.imgur.com/clj8tk7.jpeg" alt="Foto 5">
+            <div class="text-container">
+                <p>Eres mi lugar favorito en el mundo.</p>
+            </div>
+        </div>
+
+        <div class="page" style="z-index: 3;">
+            <img src="https://i.imgur.com/gyAsOZr.jpeg" alt="Foto 4">
+            <div class="text-container">
+                <p>Gracias por cada risa compartida.</p>
+            </div>
+        </div>
+
+        <div class="page" style="z-index: 4;">
+            <img src="https://i.imgur.com/GIhpeaJ.jpeg" alt="Foto 3">
+            <div class="text-container">
+                <p>Contigo todo es más especial.</p>
+            </div>
+        </div>
+
+        <div class="page" style="z-index: 5;">
+            <img src="https://i.imgur.com/aP9G03y.jpeg" alt="Foto 2">
+            <div class="text-container">
+                <p>Amo nuestra historia.</p>
+            </div>
+        </div>
+
+        <div class="page" style="z-index: 6;">
+            <img src="https://i.imgur.com/DUH5RMM.jpeg" alt="Foto 1">
+            <div class="text-container">
+                <p>Cada momento a tu lado es un tesoro.</p>
+            </div>
+        </div>
+
+        <div class="page" style="z-index: 7;">
+            <div class="flower-svg" style="display:flex; align-items:center; justify-content:center; background: #fff0f3;">
+                <svg viewBox="0 0 200 200" width="150" height="150">
+                    <g transform="translate(100,100)">
+                        <circle cx="0" cy="-30" r="25" fill="#ff4d6d" />
+                        <circle cx="25" cy="-10" r="25" fill="#ff758f" />
+                        <circle cx="-25" cy="-10" r="25" fill="#ff758f" />
+                        <circle cx="15" cy="20" r="25" fill="#ff4d6d" />
+                        <circle cx="-15" cy="20" r="25" fill="#ff4d6d" />
+                        <circle cx="0" cy="0" r="15" fill="#fff" opacity="0.5"/>
+                    </g>
+                    <path d="M100,100 L100,180" stroke="#2d6a4f" stroke-width="5"/>
+                    <path d="M100,130 Q130,120 120,150" fill="#2d6a4f"/>
+                    <path d="M100,140 Q70,130 80,160" fill="#2d6a4f"/>
+                </svg>
+            </div>
+            <div class="text-container">
+                <h2>Para: Diana ❤️</h2>
+                <p>Unas flores que nunca se marchitan y un detalle especial...</p>
+                <p><strong>(Toca para abrir)</strong></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="instruction">Haz tap para pasar la hoja 📖</div>
+
+    <script>
+        let currentPage = 0;
+        let musicStarted = false;
+        const pages = document.querySelectorAll('.page');
+        const totalPages = pages.length;
+
+        function startExperience() {
+            if (!musicStarted) {
+                const music = document.getElementById('bgMusic');
+                music.play().catch(e => console.log("Audio block"));
+                musicStarted = true;
+            }
+            flipPage();
+        }
+
+        function flipPage() {
+            if (currentPage < totalPages - 1) {
+                const pageToFlip = pages[totalPages - 1 - currentPage];
+                pageToFlip.classList.add('flipped');
+                currentPage++;
+            } else {
+                pages.forEach(p => p.classList.remove('flipped'));
+                currentPage = 0;
+            }
+        }
+
+        setInterval(() => {
+            const petal = document.createElement('div');
+            petal.innerHTML = ['🌸','❤️','🌹','✨'][Math.floor(Math.random()*4)];
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            petal.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 5000);
+        }, 450);
+    </script>
+</body>
+</html>
